@@ -7,4 +7,8 @@ module CoordSplitter
 		actual_position = [new_x,new_y]
 		return actual_position
 	end
+
+	def on_board?(square)
+		square.to_s.match?(/\A[a-h][1-8]\z/)
+	end
 end

@@ -35,24 +35,35 @@ class Game
 
 		moves.each do | move |
 			new_move = move.split
+		    next if new_move.length < 2
 		    # @board.move!(new_move[0], new_move[1])
 		    update_table!(new_move[0], new_move[1])
-		end	
+		end
 	end
 
 	def update_table!(original, final)
+		title = ""
+
+		unless on_board?(original) && on_board?(final)
+			@table.rows = @rows
+			@table.title = "Invalid move. #{original} to #{final} is not a valid coordinate on the board"
+			print @table
+			sleep(2)
+			system "clear" or system "cls"
+			make_rows
+			return
+		end
+
 		x =  cord_splitter(original)[0] - 1
-		y =  cord_splitter(original)[1] - 1	
+		y =  cord_splitter(original)[1] - 1
 
 		new_x = cord_splitter(final)[0] - 1
 		new_y = cord_splitter(final)[1] - 1
 
 		piece = @rows[x][y][1]
 		new_piece = @rows[new_x][new_y]
-		title = ""
 
 		if @board.valid?(original, final) && new_piece[1] == "NilClass"
-			puts new_piece
 			@rows[x][y] = [original, nil]
 			@rows[new_x][new_y] = [final, piece]
 			# @board.move!(original, final)
