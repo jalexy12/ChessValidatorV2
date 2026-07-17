@@ -42,10 +42,10 @@ module Moves
 	     	moves.push(Move.new(-1 * num, num))
 		 end
 		else
-			moves.push(Move.new(0, how_many))
-	     	moves.push(Move.new(0, -1 * how_many))
-	     	moves.push(Move.new(how_many, 0))
-	     	moves.push(Move.new(-1 * how_many, 0))
+			moves.push(Move.new(-1 * how_many, -1 * how_many))
+	     	moves.push(Move.new(how_many, -1 * how_many))
+	     	moves.push(Move.new(how_many, how_many))
+	     	moves.push(Move.new(-1 * how_many, how_many))
 	     end
 	     return moves
      end
