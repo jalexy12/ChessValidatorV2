@@ -35,24 +35,32 @@ class Game
 
 		moves.each do | move |
 			new_move = move.split
+			next if new_move.empty?
 		    # @board.move!(new_move[0], new_move[1])
 		    update_table!(new_move[0], new_move[1])
-		end	
+		end
+	end
+
+	def on_board?(square)
+		square.to_s.match?(/\A[a-h][1-8]\z/)
 	end
 
 	def update_table!(original, final)
+		unless on_board?(original) && on_board?(final)
+			show_table("Invalid move. \"#{[original, final].compact.join(" ")}\" is not a valid move")
+			return
+		end
+
 		x =  cord_splitter(original)[0] - 1
-		y =  cord_splitter(original)[1] - 1	
+		y =  cord_splitter(original)[1] - 1
 
 		new_x = cord_splitter(final)[0] - 1
 		new_y = cord_splitter(final)[1] - 1
 
 		piece = @rows[x][y][1]
 		new_piece = @rows[new_x][new_y]
-		title = ""
 
 		if @board.valid?(original, final) && new_piece[1] == "NilClass"
-			puts new_piece
 			@rows[x][y] = [original, nil]
 			@rows[new_x][new_y] = [final, piece]
 			# @board.move!(original, final)
@@ -61,11 +69,15 @@ class Game
 			title = "Invalid move. Attempted to move #{piece} from #{original} to #{final}"
 		end
 
+		show_table(title)
+	end
+
+	def show_table(title)
 		@table.rows = @rows
 		@table.title = title
 		print @table
-		sleep(2)	
-		system "clear" or system "cls"	
+		sleep(2)
+		system "clear" or system "cls"
 		make_rows
 	end
 end
